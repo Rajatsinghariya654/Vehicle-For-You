@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /$
+Allow: /index.php
+Allow: /contact.php
+Allow: /terms.php
+Allow: /privacy.php
+Disallow: /admin/
+Disallow: /ajax/
+Disallow: /includes/
+Disallow: /config/
+Disallow: /database/
+Disallow: /lib/
+Disallow: /profile.php
+Disallow: /membership.php
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /forgot_password.php
+Disallow: /reset_password.php
+
+Sitemap: /sitemap.xml

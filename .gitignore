@@ -1,0 +1,22 @@
+# ============================================================
+# Vehicle For You — .gitignore
+# ============================================================
+
+# Sensitive config — contains real Gmail App Password.
+# A safe template (mail.example.php) is committed instead.
+config/mail.php
+
+# Local logs (auto-created, not meant to be tracked)
+email_logs.txt
+*.log
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Uploaded user content (grows over time, shouldn't bloat the repo)
+# Comment these out if you WANT sample uploads tracked in the repo.
+assets/uploads/avatars/*
+!assets/uploads/avatars/.htaccess

@@ -1,0 +1,31 @@
+# Security: prevent any script (PHP, CGI, etc) from being *executed* inside
+# the uploads folder, even if an attacker manages to upload one. Images can
+# still be viewed normally.
+
+# Apache 2.4+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|php3|php4|php5|php7|phar|cgi|pl|py|asp|aspx|exe|sh)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Apache 2.2 (older XAMPP versions)
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|php3|php4|php5|php7|phar|cgi|pl|py|asp|aspx|exe|sh)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Belt-and-braces: also disable PHP engine for this folder if mod_php is used
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+Options -Indexes -ExecCGI
